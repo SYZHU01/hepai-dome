@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: hepai-dome
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production

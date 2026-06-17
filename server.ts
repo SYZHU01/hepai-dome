@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from 'express';
 import type { Request, Response } from 'express';
 import type { CardData } from './src/types';
@@ -43,7 +46,9 @@ interface CalendarEvent {
 }
 
 const app = express();
-const port = Number(process.env.API_PORT || 3001);
+const port = Number(process.env.PORT || process.env.API_PORT || 3001);
+const distDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
+const shouldServeFrontend = fs.existsSync(path.join(distDir, 'index.html'));
 
 app.use(express.json({ limit: '1mb' }));
 
@@ -515,10 +520,18 @@ app.post('/api/v1/help/questions/:questionId/answers', async (req, res) => {
   }, 201);
 });
 
+if (shouldServeFrontend) {
+  app.use(express.static(distDir, { index: false }));
+  app.get(/^(?!\/api\/).*/, (_req, res) => {
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
+
 app.use((_req, res) => {
   apiError(res, 'endpoint not found', 404);
 });
 
-app.listen(port, () => {
-  console.log(`和·拍 MVP API server listening on http://localhost:${port}`);
+app.listen(port, '0.0.0.0', () => {
+  const mode = shouldServeFrontend ? 'web + API' : 'API only';
+  console.log(`和·拍 server (${mode}) listening on http://0.0.0.0:${port}`);
 });
