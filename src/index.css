@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'DingTalk Sans';
+  src: url('https://at.alicdn.com/wf/webfont/RRv9Nf0zXf8x/O2G5Z5pC5B7F.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --hp-primary: #5640da;
+  --hp-primary-strong: #4022c4;
+  --hp-primary-container: #705cf4;
+  --hp-primary-fixed: #e4dfff;
+  --hp-primary-fixed-dim: #c7bfff;
+  --hp-background: #fbf9f8;
+  --hp-surface: #fbf9f8;
+  --hp-surface-container: #efeded;
+  --hp-surface-container-low: #f5f3f3;
+  --hp-surface-container-high: #e9e8e7;
+  --hp-surface-variant: #e4e2e2;
+  --hp-outline: #787586;
+  --hp-outline-variant: #c8c4d7;
+  --hp-on-surface: #1b1c1c;
+  --hp-on-surface-variant: #474555;
+  --hp-secondary: #006c4c;
+  --hp-secondary-container: #6bf8c0;
+  --hp-tertiary: #845000;
+  --hp-error: #ba1a1a;
+  --hp-inverse-surface: #303031;
+  --hp-card-radius: 24px;
+  --hp-control-radius: 16px;
+  --hp-card-shadow: 0 10px 40px rgba(86, 64, 218, 0.06);
+  --hp-shadow-soft: 0 8px 24px rgba(27, 28, 28, 0.05);
+}
+
+@theme {
+  --font-sans: "DingTalk Sans", "Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-display: "DingTalk Sans", "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+}
+
+/* Custom background styles for Macaron / Bento theme */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--hp-background);
+  font-family: var(--font-sans);
+  color: var(--hp-on-surface);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling for a cleaner look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.admin-day-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 3px solid var(--hp-primary);
+  box-shadow: 0 6px 14px rgba(86, 64, 218, 0.18);
+}
+
+.admin-day-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 3px solid var(--hp-primary);
+  box-shadow: 0 6px 14px rgba(86, 64, 218, 0.18);
+}
+
+/* C 端手机演示机框（iPhone 15 Pro：393×852 @3x → 1179×2556 录屏） */
+.hepai-mobile-demo-canvas {
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  background: #e8eaed;
+  padding: 24px 16px;
+}
+
+.hepai-mobile-demo-frame {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 40px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.18);
+}
+
+.hepai-mobile-demo-screen {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 和·拍视觉规范 v1.0: tactile cards, restrained icons, soft surfaces. */
+#hepai-h5-app-shell {
+  background: var(--hp-background) !important;
+  color: var(--hp-on-surface);
+  overflow-x: hidden;
+}
+
+#hepai-h5-app-shell [class*="overflow-y-auto"] {
+  scrollbar-gutter: stable;
+}
+
+#hepai-h5-app-shell .lucide,
+#admin-root .lucide,
+button .lucide,
+svg.lucide {
+  stroke-width: 1.8 !important;
+  vector-effect: non-scaling-stroke;
+}
+
+#hepai-h5-app-shell [class*="rounded-[24px]"],
+#hepai-h5-app-shell [class*="rounded-[26px]"],
+#hepai-h5-app-shell [class*="rounded-[28px]"] {
+  border-radius: var(--hp-card-radius) !important;
+}
+
+#hepai-h5-app-shell [class*="border-[#E4E2E2]"],
+#hepai-h5-app-shell [class*="border-gray-100"],
+#hepai-h5-app-shell [class*="border-stone-100"],
+#hepai-h5-app-shell [class*="border-[#EEEAFB]"],
+#hepai-h5-app-shell [class*="border-[#E8ECF2]"] {
+  border-color: var(--hp-surface-variant) !important;
+}
+
+#hepai-h5-app-shell [class*="shadow-xs"],
+#hepai-h5-app-shell [class*="shadow-sm"],
+#hepai-h5-app-shell [class*="shadow-lg"] {
+  box-shadow: var(--hp-card-shadow) !important;
+}
+
+#hepai-h5-app-shell [class*="bg-[#FBF9F8]"],
+#hepai-h5-app-shell [class*="bg-white"] {
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+}

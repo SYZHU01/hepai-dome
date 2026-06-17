@@ -1,0 +1,8 @@
+{
+  "name": "和拍同期社区",
+  "description": "《和·拍》新员工 90 天同期互助 H5 微应用每日一卡",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
