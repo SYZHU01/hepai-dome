@@ -1,4 +1,11 @@
 import type { CSSProperties } from 'react';
+import {
+  ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, CircleHelp,
+  CircleMinus, EyeOff, Footprints, Hand, Heart, House, Network,
+  Plus, ScrollText, ShieldCheck, TrendingUp, UserRound, UsersRound,
+  UserRoundX, X,
+  type LucideIcon,
+} from 'lucide-react';
 
 export type HepaiIconName =
   | 'add'
@@ -24,29 +31,30 @@ export type HepaiIconName =
   | 'nav-help'
   | 'nav-mine';
 
-const SYMBOL_MAP: Record<HepaiIconName, string> = {
-  add: 'add',
-  back: 'arrow_back',
-  join: 'check',
-  greet: 'waving_hand',
-  decline: 'do_not_disturb_on',
-  cancel: 'close',
-  verified: 'verified_user',
-  anonymous: 'visibility_off',
-  enter: 'arrow_forward',
-  expand: 'expand_more',
-  'peer-circle': 'groups',
-  footprint: 'stairs',
-  'department-hub': 'hub',
-  'mood-chart': 'show_chart',
-  'blessing-wall': 'favorite',
-  'moments-book': 'auto_stories',
-  'memoir-scroll': 'auto_awesome_motion',
-  'confirm-decline': 'close',
-  'session-full': 'group_off',
-  'nav-home': 'home',
-  'nav-help': 'help_outline',
-  'nav-mine': 'person',
+// Bundle SVGs locally so a failed font request cannot expose icon names as text.
+const ICON_MAP: Record<HepaiIconName, LucideIcon> = {
+  add: Plus,
+  back: ArrowLeft,
+  join: Check,
+  greet: Hand,
+  decline: CircleMinus,
+  cancel: X,
+  verified: ShieldCheck,
+  anonymous: EyeOff,
+  enter: ArrowRight,
+  expand: ChevronDown,
+  'peer-circle': UsersRound,
+  footprint: Footprints,
+  'department-hub': Network,
+  'mood-chart': TrendingUp,
+  'blessing-wall': Heart,
+  'moments-book': BookOpen,
+  'memoir-scroll': ScrollText,
+  'confirm-decline': X,
+  'session-full': UserRoundX,
+  'nav-home': House,
+  'nav-help': CircleHelp,
+  'nav-mine': UserRound,
 };
 
 const TONE_CLASS: Record<HepaiIconName, string> = {
@@ -91,16 +99,20 @@ export default function HepaiIcon({
   style,
   'aria-hidden': ariaHidden = true,
 }: HepaiIconProps) {
+  const Icon = ICON_MAP[name];
+
   return (
     <span
       aria-hidden={ariaHidden}
-      className={`material-symbols-outlined inline-block leading-none ${toneClassName ?? TONE_CLASS[name]} ${className}`}
-      style={{
-        fontVariationSettings: `'FILL' ${filled ? 1 : 0}, 'wght' 300, 'GRAD' 0, 'opsz' 24`,
-        ...style,
-      }}
+      translate="no"
+      className={`notranslate inline-flex shrink-0 items-center justify-center leading-none align-middle ${toneClassName ?? TONE_CLASS[name]} ${className}`}
+      style={style}
     >
-      {SYMBOL_MAP[name]}
+      <Icon
+        aria-hidden="true"
+        size="1em"
+        strokeWidth={filled ? 2.4 : 1.8}
+      />
     </span>
   );
 }
